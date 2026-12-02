@@ -28,6 +28,7 @@ const _ugcRequiredEn = 'UGC skills are required to apply for any role. Your appl
 class _Job {
   const _Job({
     required this.title,
+    this.type = 'دوام كامل',
     required this.location,
     required this.experience,
     required this.icon,
@@ -43,7 +44,7 @@ class _Job {
   });
 
   final String title;
-  final String type = 'دوام كامل';
+  final String type;
   final String location;
   final String experience;
   final IconData icon;
@@ -176,6 +177,22 @@ const _jobs = <_Job>[
     requirementsEn: ['Mobile app development experience', 'Good problem solving'],
     skillsAr: ['تطبيقات موبايل', 'واجهات مستخدم', 'APIs'],
     skillsEn: ['Mobile apps', 'UI', 'APIs'],
+  ),
+  _Job(
+    title: 'UGC Creator & Editor',
+    type: '',
+    location: '',
+    experience: '',
+    icon: Icons.movie_creation_outlined,
+    color: Color(0xFFA855F7),
+    fullAr: 'حوّل فكرة الإعلان إلى سيناريو ولقطات منتج، ثم صمّم الجرافيك ونفّذ المونتاج حتى تسليم النسخة النهائية.',
+    fullEn: 'Take a product brief from the first storyboard through filming, graphics and the final edit.',
+    responsibilitiesAr: ['كتابة فكرة الفيديو وتصوير المنتج', 'تصميم جرافيك الحملة', 'مونتاج نسخة مناسبة لكل منصة'],
+    responsibilitiesEn: ['Plan and shoot UGC videos', 'Design campaign graphics', 'Edit platform-specific versions'],
+    requirementsAr: ['مهارات في التصميم ومونتاج الفيديو', 'القدرة على عرض المنتج أمام الكاميرا'],
+    requirementsEn: ['Creative design and video editing skills', 'Ability to demonstrate a product on camera'],
+    skillsAr: ['UGC', 'جرافيك', 'مونتاج'],
+    skillsEn: ['UGC', 'Graphic design', 'Video editing'],
   ),
   _Job(
     title: 'Graphic Designer & Video Editor',
@@ -2476,16 +2493,21 @@ class _JobDetailCard extends StatelessWidget {
                         job.title,
                         style: TextStyle(color: c.textMain, fontSize: 17.sp, fontWeight: FontWeight.w900),
                       ),
-                      SizedBox(height: 6.h),
-                      Wrap(
-                        spacing: 6.w,
-                        runSpacing: 6.h,
-                        children: [
-                          _Chip(_valueLabel(job.type, isArabic), Icons.work_outline_rounded, job.color),
-                          _Chip(_valueLabel(job.location, isArabic), Icons.place_outlined, job.color),
-                          _Chip(_valueLabel(job.experience, isArabic), Icons.star_border_rounded, const Color(0xFFD4AF37)),
-                        ],
-                      ),
+                      if (job.type.isNotEmpty || job.location.isNotEmpty || job.experience.isNotEmpty) ...[
+                        SizedBox(height: 6.h),
+                        Wrap(
+                          spacing: 6.w,
+                          runSpacing: 6.h,
+                          children: [
+                            if (job.type.isNotEmpty)
+                              _Chip(_valueLabel(job.type, isArabic), Icons.work_outline_rounded, job.color),
+                            if (job.location.isNotEmpty)
+                              _Chip(_valueLabel(job.location, isArabic), Icons.place_outlined, job.color),
+                            if (job.experience.isNotEmpty)
+                              _Chip(_valueLabel(job.experience, isArabic), Icons.star_border_rounded, const Color(0xFFD4AF37)),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
