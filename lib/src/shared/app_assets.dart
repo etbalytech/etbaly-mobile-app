@@ -13,14 +13,8 @@ class AppAssets {
   // Images
   static const String logo = '$_imagesPath/logo.png';
   static const String logo3d = '$_imagesPath/logo_3d.png';
-  static const String airplaneLeft = '$_imagesPath/airplane-left.svg';
-  static const String airplaneRight = '$_imagesPath/airplane-right.svg';
   static const String aboutCeo = '$_imagesPath/about/team/ceo.webp';
-  static const String aboutVideoPoster = '$_imagesPath/about/about_img.webp';
-  static const String aboutVideo = 'assets/videos/about/about_video.mp4';
 
-  static String partnerLogo(int index) => '$_imagesPath/partners/$index.webp';
-  static String stripImage(int index) => '$_imagesPath/strip/tab_$index.webp';
   static String careersIntro({required bool isArabic, required bool isDark}) =>
       '$_imagesPath/careers/${isArabic ? 'ar' : 'en'}_${isDark ? 'dark' : 'light'}.webp';
   static String teamMember(String fileName) =>

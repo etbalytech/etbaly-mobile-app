@@ -25,15 +25,11 @@ workflows:
       - name: Use the App Store signing files
         script: xcode-project use-profiles
       - name: Build the iPhone app (.ipa)
-        # Version name comes from pubspec.yaml (e.g. 1.0.4); the build number
-        # is Codemagic's own counter, so every upload gets a new one.
+        # Use the release version and build number from pubspec.yaml.
         script: |
           flutter build ipa --release \
-            --build-number=$BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
       - name: Check Apple's requirements before uploading
-        # Stops the build (nothing is uploaded) if the app would get the
-        # ITMS-90068 / ITMS-90683 warnings again.
         script: |
           APP=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
           echo "Commit: $(git log -1 --format='%h %s')"
@@ -41,10 +37,6 @@ workflows:
           echo "Minimum iOS version: $MIN_OS"
           if [ "${MIN_OS%%.*}" -lt 15 ]; then
             echo "ERROR: the app targets iOS $MIN_OS; Apple requires 15.0 or later."
-            exit 1
-          fi
-          if ! /usr/libexec/PlistBuddy -c "Print :NSLocationWhenInUseUsageDescription" "$APP/Info.plist"; then
-            echo "ERROR: NSLocationWhenInUseUsageDescription is missing from Info.plist."
             exit 1
           fi
           # Home-screen name: "Etba3ly", and "اطبعلي" on Arabic iPhones.

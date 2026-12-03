@@ -17,7 +17,6 @@ export 'etbaly_card.dart';
 export 'etbaly_button.dart';
 export 'etbaly_section_header.dart';
 export 'etbaly_gold_divider.dart';
-export 'etbaly_service_card.dart';
 export 'etbaly_page_sections.dart';
 export 'etbaly_web_components.dart';
 export 'etbaly_image_viewer.dart';

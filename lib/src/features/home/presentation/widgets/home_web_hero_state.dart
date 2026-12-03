@@ -38,7 +38,7 @@ class _HomeWebHeroState extends State<_HomeWebHero>
     final isDark = context.isDarkMode;
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: ClipRRect(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(8.r),
@@ -104,7 +104,7 @@ class _HomeWebHeroState extends State<_HomeWebHero>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topStart,
                       child: AnimatedBuilder(
                         animation: _controller,
                         builder: (context, child) {
@@ -129,8 +129,8 @@ class _HomeWebHeroState extends State<_HomeWebHero>
                         .slideY(begin: -0.16),
                     SizedBox(height: width < 390 ? 26.h : 34.h),
                     Text(
-                      'auto.t_33ef1845b6'.tr(),
-                      textAlign: TextAlign.right,
+                      'home.team'.tr(),
+                      textAlign: TextAlign.start,
                       style: _heroTitleStyle(context, width),
                       maxLines: 2,
                       overflow: TextOverflow.visible,
@@ -158,8 +158,8 @@ class _HomeWebHeroState extends State<_HomeWebHero>
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: 5.h),
                         child: Text(
-                          'auto.t_1df71b9933'.tr(),
-                          textAlign: TextAlign.right,
+                          'home.careers'.tr(),
+                          textAlign: TextAlign.start,
                           style: _heroTitleStyle(context, width).copyWith(
                             color: Colors.white,
                           ),
@@ -173,8 +173,8 @@ class _HomeWebHeroState extends State<_HomeWebHero>
                         .slideY(begin: 0.18),
                     SizedBox(height: 20.h),
                     Text(
-                      'auto.t_e9c5fb7e87'.tr(),
-                      textAlign: TextAlign.right,
+                      'home.intro'.tr(),
+                      textAlign: TextAlign.start,
                       style: context.textTheme.titleSmall?.copyWith(
                         color: colors.textMuted,
                         fontSize: width < 390 ? 13 : 14,
@@ -194,9 +194,9 @@ class _HomeWebHeroState extends State<_HomeWebHero>
                       runSpacing: 12.r,
                       children: [
                         _HeroActionButton(
-                          label: 'auto.t_300f7da948'.tr(),
+                          label: 'navigation.careers'.tr(),
                           icon: Icons.arrow_forward,
-                          onTap: () => context.go(AppRoutes.services),
+                          onTap: () => context.go(AppRoutes.careers),
                         ),
                         _HeroActionButton(
                           label: 'auto.t_629d28fb52'.tr(),

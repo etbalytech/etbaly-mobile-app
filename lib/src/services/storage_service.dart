@@ -12,6 +12,15 @@ class StorageService {
   FutureEither<void> init() async {
     return runTask(() async {
       _prefs = await SharedPreferences.getInstance();
+      // Older releases kept the project brief and catalogue on the device.
+      for (final key in const [
+        'start_now_draft',
+        'services_catalog_v1',
+        'contact_last_submit',
+        'portfolio_review_last_submit',
+      ]) {
+        if (_prefs.containsKey(key)) await _prefs.remove(key);
+      }
       AppLogger.info('StorageService (SharedPreferences) initialized');
     });
   }
