@@ -144,6 +144,7 @@ class _FireworksOverlayState extends State<_FireworksOverlay>
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
+      key: const ValueKey('home-fireworks'),
       child: AnimatedBuilder(
         animation: _ctrl,
         builder: (_, __) => CustomPaint(

@@ -14,6 +14,11 @@ class AppAssets {
   static const String logo = '$_imagesPath/logo.png';
   static const String logo3d = '$_imagesPath/logo_3d.png';
   static const String aboutCeo = '$_imagesPath/about/team/ceo.webp';
+  static String studioDesk({required bool isDark}) =>
+      '$_imagesPath/studio/${isDark ? 'desk' : 'desk-light'}.webp';
+  static String studioBrand({required bool isDark}) =>
+      '$_imagesPath/studio/${isDark ? 'brand-dark' : 'brand'}.webp';
+  static const String whatsapp = '$_iconsPath/whatsapp.png';
 
   static String careersIntro({required bool isArabic, required bool isDark}) =>
       '$_imagesPath/careers/${isArabic ? 'ar' : 'en'}_${isDark ? 'dark' : 'light'}.webp';

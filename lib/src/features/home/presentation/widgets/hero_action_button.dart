@@ -1,87 +1,47 @@
 part of '../screens/home_page.dart';
 
 class _HeroActionButton extends StatelessWidget {
-  const _HeroActionButton({
-    required this.label,
-    required this.onTap,
-    this.icon,
-    this.outlined = false,
-  });
-
+  const _HeroActionButton(
+      {required this.label,
+      required this.onTap,
+      this.arrowMotion,
+      this.outlined = false});
   final String label;
   final VoidCallback onTap;
-  final IconData? icon;
+  final Animation<double>? arrowMotion;
   final bool outlined;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.etbalyColors;
-    final borderRadius = BorderRadius.circular(999.r);
-
-    // The decoration (and its shadow) lives on a Container outside the Material:
-    // `Ink` paints inside the Material's bounds, which clipped the glow into a
-    // hard-edged rectangle behind the pill.
-    return Container(
-      width: 136.w,
-      height: 58.h,
-      decoration: BoxDecoration(
-        borderRadius: borderRadius,
-        gradient: outlined
-            ? null
-            : LinearGradient(
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-                colors: [
-                  colors.primaryLight,
-                  colors.primary,
-                  colors.primaryDark,
-                ],
-              ),
-        color: outlined ? colors.badgeBg : null,
-        border: outlined
-            ? Border.all(
-                color: colors.primary.withValues(alpha: 0.36), width: 1.2.w)
-            : null,
-        boxShadow: outlined
-            ? null
-            : [
-                BoxShadow(
-                  color: colors.primaryGlowStrong,
-                  blurRadius: 26.r,
-                  offset: Offset(0.w, 14.h),
-                ),
-              ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        borderRadius: borderRadius,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: borderRadius,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            textDirection: TextDirection.rtl,
-            children: [
-              Text(
-                label,
-                style: context.textTheme.titleMedium?.copyWith(
-                  color: outlined ? colors.primary : Colors.white,
-                  fontWeight: FontWeight.w900,
-                  height: 1,
-                ),
-              ),
-              if (icon != null) ...[
-                SizedBox(width: 8.w),
-                Icon(
-                  icon,
-                  color: outlined ? colors.primary : Colors.white,
-                  size: 18.sp,
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
+    if (outlined) {
+      return OutlinedButton(
+          onPressed: onTap,
+          style: OutlinedButton.styleFrom(
+              foregroundColor: context.etbalyColors.textMain,
+              side: BorderSide(color: context.etbalyColors.borderColor)),
+          child: Text(label));
+    }
+    const arrow = Icon(Icons.arrow_forward_rounded, size: 17);
+    final motion = arrowMotion;
+    final direction = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
+    return FilledButton.icon(
+        onPressed: onTap,
+        style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xfff5d78a),
+            foregroundColor: const Color(0xff281e1d)),
+        label: Text(label),
+        icon: motion == null
+            ? arrow
+            : AnimatedBuilder(
+                animation: motion,
+                child: arrow,
+                builder: (_, child) {
+                  final t = const Interval(.58, 1).transform(motion.value);
+                  return Transform.translate(
+                      key: const ValueKey('hero-cta-arrow'),
+                      offset: Offset(direction * 7 * math.sin(math.pi * t), 0),
+                      child: child);
+                }),
+        iconAlignment: IconAlignment.end);
   }
 }

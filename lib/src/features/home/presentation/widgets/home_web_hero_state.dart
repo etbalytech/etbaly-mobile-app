@@ -2,233 +2,244 @@ part of '../screens/home_page.dart';
 
 class _HomeWebHeroState extends State<_HomeWebHero>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  final _badgeKey = GlobalKey();
-  bool _fireworksBusy = false;
+  bool _celebrating = false;
+  bool _hasTappedLogo = false;
+  final _logoKey = GlobalKey();
+  late final AnimationController _accent;
+  Timer? _repeat;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 18),
-    )..repeat();
+    _accent = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 1800));
   }
 
-  void _onBadgeTap() {
-    if (_fireworksBusy) return;
-    final box = _badgeKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null) return;
-    _fireworksBusy = true;
-    final center = box.localToGlobal(box.size.center(Offset.zero));
-    _triggerFireworks(context, center, onDone: () => _fireworksBusy = false);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final enabled = !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.isCurrentOf(context) ?? true);
+    if (enabled == (_repeat != null)) return;
+    if (enabled) {
+      _accent.forward(from: 0);
+      _repeat = Timer.periodic(const Duration(milliseconds: 4200), (_) {
+        if (WidgetsBinding.instance.lifecycleState ==
+            AppLifecycleState.resumed) {
+          _accent.forward(from: 0);
+        }
+      });
+    } else {
+      _repeat?.cancel();
+      _repeat = null;
+      _accent.reset();
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _repeat?.cancel();
+    _accent.dispose();
+    super.dispose();
+  }
+
+  Widget _highlightTitle(Widget title) {
+    final base = context.etbalyColors.textMain;
+    final gold =
+        context.isDarkMode ? const Color(0xffffcc70) : const Color(0xff94480d);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return AnimatedBuilder(
+        animation: _accent,
+        child: title,
+        builder: (_, child) {
+          final t = const Interval(0, .72, curve: Curves.easeInOut)
+              .transform(_accent.value);
+          if (t <= 0 || t >= 1) return child!;
+          return ShaderMask(
+              key: const ValueKey('hero-title-sheen'),
+              blendMode: BlendMode.srcIn,
+              shaderCallback: (rect) {
+                final center = (rtl ? 1 - t : t) * 1.6 - .3;
+                final band = Rect.fromLTWH(
+                    rect.left + (center - .30) * rect.width,
+                    rect.top,
+                    rect.width * .6,
+                    rect.height);
+                return LinearGradient(
+                    colors: [base, gold, gold, base],
+                    stops: const [0, .38, .62, 1]).createShader(band);
+              },
+              child: child);
+        });
+  }
+
+  void _celebrate() {
+    if (!_hasTappedLogo) setState(() => _hasTappedLogo = true);
+    if (_celebrating || MediaQuery.disableAnimationsOf(context)) return;
+    final box = _logoKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null) return;
+    _celebrating = true;
+    _triggerFireworks(context, box.localToGlobal(box.size.center(Offset.zero)),
+        onDone: () => _celebrating = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StudioCover(
+      image: AppAssets.studioDesk(isDark: context.isDarkMode),
+      title: context.tr('home.team'),
+      titleEffect: (title) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: _repeat == null ? title : _highlightTitle(title),
+      ),
+      description: context.tr('home.intro'),
+      imageOverlay: LayoutBuilder(builder: (context, box) {
+        // Both photographs frame the laptop mark at the same position.
+        // Apply the same centered cover crop as Image.asset.
+        final scale = math.max(box.maxWidth / 1672, box.maxHeight / 941);
+        final center = Offset(box.maxWidth / 2 + (.253 - .5) * 1672 * scale,
+            box.maxHeight / 2 + (.355 - .5) * 941 * scale);
+        final logoDiameter = 200 * scale;
+        final size = math.max<double>(48, logoDiameter * 1.5);
+        return Stack(children: [
+          Positioned.fromRect(
+              rect: Rect.fromCenter(center: center, width: size, height: size),
+              child: Tooltip(
+                  key: _logoKey,
+                  message: context.tr('home.celebrate'),
+                  child: Semantics(
+                      button: true,
+                      child: Material(
+                          type: MaterialType.transparency,
+                          child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: _celebrate,
+                              child: _hasTappedLogo
+                                  ? null
+                                  : _LogoTapHint(diameter: logoDiameter)))))),
+        ]);
+      }),
+      actions: [
+        _HeroActionButton(
+            label: context.tr('home.meet'),
+            arrowMotion: _repeat == null ? null : _accent,
+            onTap: () => context.go(AppRoutes.about)),
+        _HeroActionButton(
+            label: context.tr('navigation.careers'),
+            outlined: true,
+            onTap: () => context.go(AppRoutes.careers)),
+      ],
+    );
+  }
+}
+
+class _LogoTapHint extends StatefulWidget {
+  const _LogoTapHint({required this.diameter});
+
+  final double diameter;
+
+  @override
+  State<_LogoTapHint> createState() => _LogoTapHintState();
+}
+
+class _LogoTapHintState extends State<_LogoTapHint>
+    with SingleTickerProviderStateMixin {
+  late final _pulse = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1500));
+  (bool, bool)? _appearance;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final appearance = (context.isDarkMode, reducedMotion);
+    if (_appearance == appearance) return;
+    _appearance = appearance;
+    _pulse.reset();
+    if (!reducedMotion) _pulse.repeat(count: 3);
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final width = context.width;
-    final horizontalPadding = width < 390 ? 16.0 : 22.0;
-    final colors = context.etbalyColors;
-    final isDark = context.isDarkMode;
-
-    return Directionality(
-      textDirection: Directionality.of(context),
-      child: ClipRRect(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(8.r),
+    final dark = context.isDarkMode;
+    final ring = dark ? const Color(0xffffd77d) : const Color(0xff6335ad);
+    final diameter = widget.diameter;
+    return ExcludeSemantics(
+      child: AnimatedBuilder(
+        animation: _pulse,
+        child: CustomPaint(
+          key: const ValueKey('home-logo-pointer'),
+          size: const Size.square(23),
+          painter: _TapPointerPainter(dark: dark),
         ),
-        child: Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: isDark
-                  ? const [
-                      Color(0xFF100728),
-                      Color(0xFF160B2E),
-                      Color(0xFF0B061B),
-                    ]
-                  : const [
-                      Color(0xFFFFFFFF),
-                      Color(0xFFFAFAFE),
-                      Color(0xFFF5F3FF),
-                    ],
+        builder: (context, pointer) {
+          final t = _pulse.isAnimating ? _pulse.value : 0.0;
+          final approach = Curves.easeInOut.transform(math.sin(math.pi * t));
+          final offset = diameter * .46 - 4 * approach;
+          return Stack(alignment: Alignment.center, children: [
+            if (_pulse.isAnimating)
+              Container(
+                key: const ValueKey('home-logo-pulse'),
+                width: diameter * (1 + .45 * t),
+                height: diameter * (1 + .45 * t),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: ring.withValues(alpha: math.sin(math.pi * t) * .85),
+                    width: 1.7,
+                  ),
+                ),
+              ),
+            Transform.translate(
+              offset: Offset(offset, offset),
+              child: Transform.scale(scale: 1 - .12 * approach, child: pointer),
             ),
-          ),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, _) {
-                    return CustomPaint(
-                      painter: _HeroBackgroundPainter(
-                        progress: _controller.value,
-                        colors: colors,
-                        isDark: isDark,
-                      ),
-                    );
-                  },
-                ),
-              ),
-              Positioned.fill(
-                child: _HeroGlow(
-                  alignment: Alignment.topRight,
-                  color: colors.primary.withValues(alpha: isDark ? 0.46 : 0.12),
-                  size: 230.sp,
-                ),
-              ),
-              Positioned.fill(
-                child: _HeroGlow(
-                  alignment: Alignment.bottomLeft,
-                  color: colors.primaryLight
-                      .withValues(alpha: isDark ? 0.32 : 0.10),
-                  size: 260.sp,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.fromLTRB(
-                  horizontalPadding,
-                  26,
-                  horizontalPadding,
-                  24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Align(
-                      alignment: AlignmentDirectional.topStart,
-                      child: AnimatedBuilder(
-                        animation: _controller,
-                        builder: (context, child) {
-                          final reducedMotion =
-                              MediaQuery.disableAnimationsOf(context);
-                          final motion = reducedMotion
-                              ? 0.0
-                              : math.sin(_controller.value * math.pi * 4);
-                          return Transform.translate(
-                            offset: Offset(0, motion * 2),
-                            child: child,
-                          );
-                        },
-                        child: _HeroBrandBadge(
-                          key: _badgeKey,
-                          onTap: _onBadgeTap,
-                        ),
-                      ),
-                    )
-                        .animate()
-                        .fadeIn(duration: const Duration(milliseconds: 450))
-                        .slideY(begin: -0.16),
-                    SizedBox(height: width < 390 ? 26.h : 34.h),
-                    Text(
-                      'home.team'.tr(),
-                      textAlign: TextAlign.start,
-                      style: _heroTitleStyle(context, width),
-                      maxLines: 2,
-                      overflow: TextOverflow.visible,
-                    )
-                        .animate()
-                        .fadeIn(delay: const Duration(milliseconds: 80))
-                        .slideY(begin: 0.18),
-                    SizedBox(height: 12.h),
-                    ShaderMask(
-                      shaderCallback: (bounds) => LinearGradient(
-                        begin: Alignment.centerRight,
-                        end: Alignment.centerLeft,
-                        colors: isDark
-                            ? const [
-                                Color(0xFFFFE399),
-                                Color(0xFFF5C95D),
-                                Color(0xFFDBAB3B)
-                              ]
-                            : const [
-                                Color(0xFF604209),
-                                Color(0xFF8B5E0A),
-                                Color(0xFF67420A)
-                              ],
-                      ).createShader(bounds),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 5.h),
-                        child: Text(
-                          'home.careers'.tr(),
-                          textAlign: TextAlign.start,
-                          style: _heroTitleStyle(context, width).copyWith(
-                            color: Colors.white,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.visible,
-                        ),
-                      ),
-                    )
-                        .animate()
-                        .fadeIn(delay: const Duration(milliseconds: 180))
-                        .slideY(begin: 0.18),
-                    SizedBox(height: 20.h),
-                    Text(
-                      'home.intro'.tr(),
-                      textAlign: TextAlign.start,
-                      style: context.textTheme.titleSmall?.copyWith(
-                        color: colors.textMuted,
-                        fontSize: width < 390 ? 13 : 14,
-                        fontWeight: FontWeight.w600,
-                        height: 1.6,
-                      ),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                    )
-                        .animate()
-                        .fadeIn(delay: const Duration(milliseconds: 280))
-                        .slideY(begin: 0.18),
-                    SizedBox(height: 28.h),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 12.r,
-                      runSpacing: 12.r,
-                      children: [
-                        _HeroActionButton(
-                          label: 'navigation.careers'.tr(),
-                          icon: Icons.arrow_forward,
-                          onTap: () => context.go(AppRoutes.careers),
-                        ),
-                        _HeroActionButton(
-                          label: 'auto.t_629d28fb52'.tr(),
-                          outlined: true,
-                          onTap: () => context.go(AppRoutes.about),
-                        ),
-                      ],
-                    )
-                        .animate()
-                        .fadeIn(delay: const Duration(milliseconds: 360))
-                        .slideY(begin: 0.18),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
+          ]);
+        },
       ),
     );
   }
+}
 
-  TextStyle _heroTitleStyle(BuildContext context, double width) {
-    return (context.textTheme.displaySmall ?? const TextStyle()).copyWith(
-      color: context.etbalyColors.textMain,
-      fontSize: width < 360
-          ? 26.sp
-          : width < 390
-              ? 30.sp
-              : 34.sp,
-      fontWeight: FontWeight.w900,
-      height: 1.4,
-      letterSpacing: 0,
-    );
+class _TapPointerPainter extends CustomPainter {
+  const _TapPointerPainter({required this.dark});
+  final bool dark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24, size.height / 24);
+    final pointer = Path()
+      ..moveTo(4, 2)
+      ..lineTo(20, 12)
+      ..lineTo(13.2, 13.6)
+      ..lineTo(16.7, 20)
+      ..lineTo(13, 22)
+      ..lineTo(9.5, 15.5)
+      ..lineTo(5.2, 20)
+      ..close();
+    canvas.drawShadow(pointer, Colors.black87, 2, false);
+    canvas.drawPath(
+        pointer,
+        Paint()
+          ..color = dark ? const Color(0xffffdc8b) : const Color(0xff422476));
+    canvas.drawPath(
+        pointer,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..strokeJoin = StrokeJoin.round
+          ..color = dark ? const Color(0xff2b1939) : Colors.white);
   }
+
+  @override
+  bool shouldRepaint(_TapPointerPainter oldDelegate) =>
+      oldDelegate.dark != dark;
 }

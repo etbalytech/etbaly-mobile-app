@@ -32,6 +32,7 @@ class PrivacyScreen extends StatelessWidget {
               children: [
                 for (final section in [
                   'application',
+                  'contact',
                   'device',
                   'sharing',
                   'rights'

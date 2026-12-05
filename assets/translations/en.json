@@ -1,13 +1,74 @@
 {
   "navigation": {
     "home": "Home",
+    "guides": "Guides",
     "about": "About",
-    "careers": "Careers"
+    "careers": "Careers",
+    "services": "Services"
   },
   "home": {
-    "team": "Meet the Etba3ly team",
-    "careers": "Explore open roles",
-    "intro": "Get to know the company, explore our roles and find out how to apply."
+    "celebrate": "Tap the Etba3ly logo for fireworks",
+    "team": "Etba3ly Digital Marketing",
+    "intro": "Meet our Alexandria team and try the writing, design and video work behind a digital campaign.",
+    "meet": "Meet Etba3ly",
+    "tools": "From the creator guides",
+    "guideHint": "Try a hands-on design or video exercise."
+  },
+  "sizes": {
+    "title": "Design size guide",
+    "dimensions": "Width × height in pixels",
+    "wide": "Wide",
+    "tall": "Tall",
+    "square": "Square",
+    "edge": "Short edge",
+    "copy": "Copy size",
+    "copied": "Size copied",
+    "copyError": "Couldn’t copy the size. Try again."
+  },
+  "ideas": {
+    "title": "What are you creating content for?",
+    "product": {
+      "title": "A product",
+      "heading": "Show the product in use",
+      "body": "Film the problem, show how the product works, then reveal the result. For a desk organiser, show how quickly you can find the right tool."
+    },
+    "event": {
+      "title": "An event",
+      "heading": "Make a clear invitation",
+      "body": "Choose an image that sets the scene. Add the event name, date and location, then check that the invitation reads well on a phone."
+    },
+    "team": {
+      "title": "A team",
+      "heading": "Introduce someone on the team",
+      "body": "Ask about something they worked on recently. Pair one sentence from their answer with a photo of the work, with their permission."
+    }
+  },
+  "guides": {
+    "title": "Creator guides",
+    "intro": "Choose a project to practise with. Open an exercise for instructions and a worked example.",
+    "example": "Worked example",
+    "compare": "Compare two poster designs",
+    "compareHint": "Open the poster and swipe between versions. Look at how the background changes the readability of the headline and role names.",
+    "light": "Etba3ly hiring poster on a light background",
+    "dark": "Etba3ly hiring poster on a dark background",
+    "brief": {
+      "title": "Read a design brief",
+      "summary": "Turn a project description into a design task.",
+      "method": "Identify who will see the design, what they need to learn and where they will see it. Name the deliverable and ask for any missing details before you start.",
+      "example": "A library wants an entrance poster for a children’s drawing workshop. Make the workshop name the first thing a parent notices, followed by the age range and time. Ask for the print dimensions."
+    },
+    "storyboard": {
+      "title": "Storyboard a short video",
+      "summary": "Plan three shots before filming.",
+      "method": "Draw three frames. For each one, note the subject, movement and sound. Read them in sequence and check whether the action makes sense with the narration muted.",
+      "example": "For a bookbinding video, start wide on the tools, cut close to the needle stitching the pages, then show the finished notebook opening. Record the rustle of the pages for the last shot."
+    },
+    "handoff": {
+      "title": "Hand off a design file",
+      "summary": "Give a teammate a design they can open and edit.",
+      "method": "Name layers by function, collect the linked images and save both an editable file and a preview. Open the export at its intended display size.",
+      "example": "In the workshop poster, group the title and time under “Workshop details”. Include a PDF preview with the editable file and try changing the time in a copy."
+    }
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -17,15 +78,19 @@
     },
     "device": {
       "heading": "On your device",
-      "body": "The app saves your language and appearance preferences and caches company content on your device. It does not request access to your microphone, camera or photo library."
+      "body": "The app stores your appearance preference and caches company content on this device. You can browse the services and guides without an account. The app does not request access to your microphone, camera or photo library."
     },
     "sharing": {
       "heading": "Connections and tracking",
-      "body": "The app uses HTTPS to load company and team information. It does not send job applications, display ads or use advertising trackers."
+      "body": "The app uses HTTPS to load company and team information. When you choose to open the map, it opens a link to the office in an external maps service without requesting your device location. The app does not send job applications, display ads or use advertising trackers."
     },
     "rights": {
       "heading": "Your rights and deletion requests",
       "body": "To access, correct, receive a copy of or delete your data, email the address below. For deletion, use “Data deletion request” as the subject and include the name and phone number or email used in your job application. We will confirm receipt and delete your data within 30 days, keeping only what the law requires."
+    },
+    "contact": {
+      "heading": "Contacting us on WhatsApp",
+      "body": "Choosing WhatsApp opens an external conversation with the company number. You choose what to send to Etba3ly. WhatsApp’s privacy policy applies when you use its service."
     }
   },
   "auto": {
@@ -76,5 +141,114 @@
     "directory": "Role directory",
     "roleDetails": "Role details",
     "openError": "Could not open your browser. You can visit etba3ly-dm.com/careers directly."
+  },
+  "agency": {
+    "title": "Behind Etba3ly",
+    "intro": "Etba3ly is a digital marketing company from Alexandria. Since 2014, our team has brought writing, design and technology together to create digital content for brands.",
+    "team": "Meet the team",
+    "story": "Our story",
+    "figures": "Company figures",
+    "process": "How we make content",
+    "write": {
+      "title": "Writing",
+      "heading": "Find the message",
+      "body": "The writer identifies the audience and what they need to know, then drafts a headline and copy in a voice that fits."
+    },
+    "design": {
+      "title": "Design",
+      "heading": "Give the idea a form",
+      "body": "The designer arranges type, imagery and colour so the message reads clearly on a phone."
+    },
+    "video": {
+      "title": "Video",
+      "heading": "Turn a script into shots",
+      "body": "The video team plans the sequence. After filming, the editor checks the pace, sound and captions before the final cut."
+    }
+  },
+  "office": {
+    "title": "Etba3ly office",
+    "address": "Abu Yusuf Main Road, Al Agamy, Alexandria, Egypt",
+    "landmark": "Near Al Orman School, beside Omar Ibn Al Khattab Mosque.",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "apple": "Open in Apple Maps",
+    "google": "Open in Google Maps",
+    "openError": "Couldn’t open Maps. Copy the address to search in your maps app.",
+    "copyError": "Couldn’t copy the address. Press and hold the address to select it."
+  },
+  "contact": {
+    "number": "Company WhatsApp number",
+    "title": "Contact Etba3ly",
+    "purpose": "For questions about the app or careers, open a WhatsApp conversation with the Etba3ly team.",
+    "open": "Open WhatsApp",
+    "copy": "Copy number",
+    "copied": "Number copied",
+    "copyError": "Couldn’t copy. Select the number to copy it manually.",
+    "error": "Couldn’t open WhatsApp. Go back and copy the number to contact us from your device."
+  },
+  "glossary": {
+    "title": "Terms the team uses",
+    "hierarchy": {
+      "label": "Visual hierarchy",
+      "note": "The order in which a layout draws your eye. On a workshop poster, a larger event name helps you read it before the venue."
+    },
+    "space": {
+      "label": "Negative space",
+      "note": "The space around text and images. Leaving some around a logo makes it easier to recognise at a small size."
+    },
+    "voice": {
+      "label": "Brand voice",
+      "note": "The personality in a brand’s writing. A café that greets people with “Come on in” can use the same familiar tone on its menu."
+    },
+    "headline": {
+      "label": "Headline",
+      "note": "The first line tells a reader what they can expect. “Learn to shoot on your phone” makes the subject of a workshop clear."
+    },
+    "cutaway": {
+      "label": "Cutaway",
+      "note": "A shot that leaves the main scene to show a detail. While a chef speaks, the edit might cut to their hands chopping vegetables."
+    },
+    "roomTone": {
+      "label": "Room tone",
+      "note": "A short recording of a location with nobody speaking. Editors use it to join lines recorded at different times without a sudden change in sound."
+    },
+    "wireframe": {
+      "label": "Wireframe",
+      "note": "A simple layout of headings, images and buttons. It lets the team check how a visitor moves through a page before choosing type or colours."
+    },
+    "breakpoint": {
+      "label": "Breakpoint",
+      "note": "A screen width where the layout changes. For example, two columns of service cards can become one when their headings need more room."
+    }
+  },
+  "agencyServices": {
+    "title": "Our services",
+    "examples": "Examples of the work",
+    "design": {
+      "title": "Design & identity",
+      "body": "We develop a brand’s visual identity, from its colour palette and typography to layouts for different screens.",
+      "examples": "Type and colour guides, post templates and campaign artwork.",
+      "sample": "For a café launch, a visual identity guide defines colours and logo placement so the menu and digital posts feel consistent."
+    },
+    "writing": {
+      "title": "Content writing",
+      "body": "We turn a brand’s message into clear copy that fits the audience and the brand’s voice.",
+      "examples": "Editorial ideas for a series of posts, video scripts and website headlines.",
+      "sample": "To introduce a product, a writer can start with a common customer question and explain the answer in a short post."
+    },
+    "video": {
+      "title": "Video & editing",
+      "body": "We plan shots, edit the sequence and refine the sound and pacing to make the message clear.",
+      "examples": "Storyboards, product demonstrations and captioned short videos.",
+      "sample": "A product video can open with the problem, cut to a demonstration, and use sound and captions to make the sequence clear."
+    },
+    "web": {
+      "title": "Web design",
+      "body": "We design and build sites for phones and desktops, from the structure of the content to testing the finished interface.",
+      "examples": "Company profiles, project galleries and responsive page layouts.",
+      "sample": "A company profile site brings its story, team and frequently asked questions into a layout that is easy to browse on a phone."
+    },
+    "intro": "Choose a discipline to see what the team makes and how it can be used.",
+    "scenario": "In practice"
   }
 }
