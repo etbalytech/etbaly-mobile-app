@@ -1,0 +1,11 @@
+Etba3ly 1.0.13 (build 17) is available in English and Arabic. All app features are accessible without signing in.
+
+Guideline 3.2.2(vii)
+We removed the social media promotion features identified in the previous review. Users cannot buy or exchange followers, likes, comments, or views, or use the app to change the visibility or ranking of a third-party account.
+
+Guideline 3.1.1
+We removed the paid digital marketing packages and their purchase flows. To verify, open Services and select “Design & identity”. Each category contains a description, examples, and a glossary. There are no prices, order buttons, checkout screens, or payment links in Services.
+
+To try the design tools, open Home, scroll to “Design size guide”, select “Tall”, then tap “Copy size”. In Guides, open “Read a design brief” to see the exercise and its worked example.
+
+In Careers, tap a role to see its requirements. “Apply for a job” opens the company’s careers website in the browser. On Home, the WhatsApp button is for questions about the app or careers, and the location pin opens the office details with an option to view the address in Apple Maps.
