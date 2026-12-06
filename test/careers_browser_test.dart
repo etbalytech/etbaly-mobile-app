@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:etbaly/src/theme/theme.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 import 'test_translations.dart';
@@ -16,7 +17,11 @@ class _Browser extends UrlLauncherPlatform {
   LinkDelegate? get linkDelegate => null;
 
   final calls = <(String, PreferredLaunchMode)>[];
+  final installedSchemes = <String>{};
   bool available = true;
+  @override
+  Future<bool> canLaunch(String url) async =>
+      installedSchemes.contains(Uri.parse(url).scheme);
   @override
   Future<bool> launchUrl(String url, LaunchOptions options) async {
     calls.add((url, options.mode));
@@ -81,6 +86,49 @@ void main() {
       expect(find.text('01010285020'), findsOneWidget);
       expect(browser.calls, isEmpty);
       final open = find.text(ar ? 'فتح واتساب' : 'Open WhatsApp');
+      if (ar) {
+        for (final scheme in ['whatsapp-smb', 'whatsapp-consumer']) {
+          browser.installedSchemes.add(scheme);
+          await tester.tap(open);
+          await tester.pumpAndSettle();
+          expect(browser.calls.single, (
+            '$scheme://send?phone=201010285020',
+            PreferredLaunchMode.externalApplication
+          ));
+          browser.installedSchemes.clear();
+          browser.calls.clear();
+        }
+        browser.installedSchemes.addAll(['whatsapp-consumer', 'whatsapp-smb']);
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(browser.calls, isEmpty);
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('واتساب للأعمال'));
+        await tester.pumpAndSettle();
+        expect(
+            browser.calls.single.$1, 'whatsapp-smb://send?phone=201010285020');
+        browser.installedSchemes.clear();
+        browser.calls.clear();
+      } else {
+        const android = MethodChannel('com.etba3lydm.app/whatsapp');
+        bool foundClient = true;
+        int requests = 0;
+        messenger.setMockMethodCallHandler(android, (call) async {
+          expect(call.method, 'openChat');
+          expect(call.arguments['phone'], '201010285020');
+          requests++;
+          return foundClient;
+        });
+        addTearDown(() => messenger.setMockMethodCallHandler(android, null));
+        await tester.tap(open);
+        await tester.pumpAndSettle();
+        expect(requests, 1);
+        expect(browser.calls, isEmpty);
+        foundClient = false;
+      }
       await tester.tap(open);
       await tester.pumpAndSettle();
       expect(browser.calls, [
@@ -150,6 +198,9 @@ void main() {
         child: ScreenUtilWrapper(
             child: Builder(
                 builder: (context) => MaterialApp(
+                      theme: ar
+                          ? buildLightTheme(locale: context.locale)
+                          : buildDarkTheme(locale: context.locale),
                       locale: context.locale,
                       supportedLocales: context.supportedLocales,
                       localizationsDelegates: context.localizationDelegates,
@@ -163,6 +214,29 @@ void main() {
       expect(find.text(workplace), findsWidgets);
       expect(find.text(ar ? 'ريموت' : 'Remote'), findsNothing);
       expect(find.byType(EditableText), findsNothing);
+      final tech = find.widgetWithText(ChoiceChip, ar ? 'تقنية' : 'Tech');
+      void expectLegible(Color surface) {
+        final text = tester.widget<RichText>(
+            find.descendant(of: tech, matching: find.byType(RichText)).first);
+        final ink = text.text.style!.color!.computeLuminance();
+        final bg = surface.computeLuminance();
+        final contrast =
+            ink > bg ? (ink + .05) / (bg + .05) : (bg + .05) / (ink + .05);
+        expect(contrast, greaterThanOrEqualTo(4.5));
+      }
+
+      await tester.ensureVisible(tech);
+      final palette = ChipTheme.of(tester.element(tech));
+      expectLegible(palette.backgroundColor!);
+      await tester.tap(tech);
+      await tester.pumpAndSettle();
+      expectLegible(palette.secondarySelectedColor!);
+      expect(find.text('Web Developer'), findsOneWidget);
+      expect(find.text('CEO'), findsNothing);
+      await tester.tap(find.widgetWithText(ChoiceChip, ar ? 'الكل' : 'All'));
+      await tester.pumpAndSettle();
+      expect(find.text('CEO'), findsOneWidget);
+      await tester.ensureVisible(apply);
       await tester.tap(apply);
       await tester.pumpAndSettle();
       final job = find.text('UGC Creator & Editor');

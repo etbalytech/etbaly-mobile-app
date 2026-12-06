@@ -85,8 +85,15 @@ class GuidesScreen extends StatelessWidget {
   }
 }
 
-class _PosterComparison extends StatelessWidget {
+class _PosterComparison extends StatefulWidget {
   const _PosterComparison();
+
+  @override
+  State<_PosterComparison> createState() => _PosterComparisonState();
+}
+
+class _PosterComparisonState extends State<_PosterComparison> {
+  bool? _darkPoster;
 
   @override
   Widget build(BuildContext context) {
@@ -98,31 +105,66 @@ class _PosterComparison extends StatelessWidget {
           title: context.tr(dark ? 'guides.dark' : 'guides.light'),
         ),
     ];
-    final index = context.isDarkMode ? 1 : 0;
+    final darkPoster = _darkPoster ?? context.isDarkMode;
+    final index = darkPoster ? 1 : 0;
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       color: context.etbalyColors.bgCard,
-      child: InkWell(
-        onTap: () =>
-            showEtbalyImageViewer(context, images: images, initialIndex: index),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AspectRatio(
-              aspectRatio: 1917 / 821,
-              child: Image(
-                  image: images[index].provider,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+              onTap: () => showEtbalyImageViewer(context,
+                  images: images, initialIndex: index),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AspectRatio(
+                    aspectRatio: 1917 / 821,
+                    child: AnimatedSwitcher(
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 220),
+                        layoutBuilder: (current, previous) => Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  ...previous,
+                                  if (current != null) current
+                                ]),
+                        child: Image(
+                            key: ValueKey(images[index].provider),
+                            image: images[index].provider,
+                            fit: BoxFit.contain,
+                            excludeFromSemantics: true)),
+                  ),
+                  ListTile(
+                    title: Text(context.tr('guides.compare')),
+                    subtitle: Text(context.tr('guides.compareHint')),
+                    trailing: const Icon(Icons.zoom_out_map_rounded),
+                  ),
+                ],
+              )),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            child: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                    value: false,
+                    icon: const Icon(Icons.light_mode_outlined),
+                    label: Text(context.tr('guides.lightBackground'))),
+                ButtonSegment(
+                    value: true,
+                    icon: const Icon(Icons.dark_mode_outlined),
+                    label: Text(context.tr('guides.darkBackground'))),
+              ],
+              selected: {darkPoster},
+              onSelectionChanged: (values) =>
+                  setState(() => _darkPoster = values.single),
             ),
-            ListTile(
-              title: Text(context.tr('guides.compare')),
-              subtitle: Text(context.tr('guides.compareHint')),
-              trailing: const Icon(Icons.zoom_out_map_rounded),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

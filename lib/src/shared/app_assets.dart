@@ -14,6 +14,8 @@ class AppAssets {
   static const String logo = '$_imagesPath/logo.png';
   static const String logo3d = '$_imagesPath/logo_3d.png';
   static const String aboutCeo = '$_imagesPath/about/team/ceo.webp';
+  static const String studioShoot = '$_imagesPath/studio/campaign-shoot.webp';
+  static const String studioDesign = '$_imagesPath/studio/design-desk.webp';
   static String studioDesk({required bool isDark}) =>
       '$_imagesPath/studio/${isDark ? 'desk' : 'desk-light'}.webp';
   static String studioBrand({required bool isDark}) =>

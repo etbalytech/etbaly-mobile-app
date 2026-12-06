@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../extensions/context_extension.dart';
+import '../../../../shared/app_assets.dart';
+import '../../../../shared/widgets/studio_cover.dart';
 import '../../data/agency_service.dart';
 
 class ServicesScreen extends StatefulWidget {
@@ -34,21 +36,16 @@ class _ServicesScreenState extends State<ServicesScreen> {
               child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
                   children: [
-                    Row(children: [
-                      if (context.canPop())
-                        BackButton(onPressed: () => context.pop()),
-                      Expanded(
-                          child: Semantics(
-                              header: true,
-                              child: Text(context.tr('agencyServices.title'),
-                                  style: context.textTheme.headlineSmall
-                                      ?.copyWith(
-                                          fontWeight: FontWeight.w800)))),
-                    ]),
-                    const SizedBox(height: 8),
-                    Text(context.tr('agencyServices.intro'),
-                        style: context.textTheme.bodyMedium
-                            ?.copyWith(color: colors.textMuted, height: 1.5)),
+                    if (context.canPop())
+                      Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: BackButton(onPressed: () => context.pop())),
+                    StudioCover(
+                      image: AppAssets.studioDesign,
+                      photoAspectRatio: 3.3,
+                      title: context.tr('agencyServices.title'),
+                      description: context.tr('agencyServices.intro'),
+                    ),
                     const SizedBox(height: 16),
                     Wrap(spacing: 8, runSpacing: 4, children: [
                       for (final service in AgencyService.values)
@@ -72,35 +69,77 @@ class _ServicesScreenState extends State<ServicesScreen> {
                                 setState(() => _selected = service)),
                     ]),
                     const SizedBox(height: 18),
-                    Container(
-                        padding: const EdgeInsets.all(22),
-                        decoration: BoxDecoration(
-                            color: colors.bgCard,
-                            border: Border.all(color: colors.borderSubtle),
-                            borderRadius: BorderRadius.circular(20)),
-                        child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Icon(_selected.icon,
-                                  size: 32,
-                                  color: context.isDarkMode
-                                      ? _selected.accent
-                                      : Color.alphaBlend(
-                                          Colors.black38, _selected.accent)),
-                              const SizedBox(height: 14),
-                              Semantics(
-                                  header: true,
-                                  liveRegion: true,
-                                  child: Text(context.tr('$prefix.title'),
-                                      style: context.textTheme.headlineSmall
+                    AnimatedSize(
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 200),
+                        alignment: AlignmentDirectional.topStart,
+                        curve: Curves.easeOutCubic,
+                        child: Container(
+                            padding: const EdgeInsets.all(22),
+                            decoration: BoxDecoration(
+                                color: colors.bgCard,
+                                border: Border.all(color: colors.borderSubtle),
+                                borderRadius: BorderRadius.circular(20)),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(children: [
+                                    DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: _selected.accent
+                                            .withValues(alpha: .18),
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(10),
+                                        child: Icon(_selected.icon,
+                                            color: context.isDarkMode
+                                                ? _selected.accent
+                                                : Color.alphaBlend(
+                                                    Colors.black54,
+                                                    _selected.accent)),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                        child: Semantics(
+                                            header: true,
+                                            liveRegion: true,
+                                            child: Text(
+                                                context.tr('$prefix.title'),
+                                                style: context
+                                                    .textTheme.headlineSmall
+                                                    ?.copyWith(
+                                                        color: colors.textMain,
+                                                        fontWeight:
+                                                            FontWeight.bold)))),
+                                  ]),
+                                  const SizedBox(height: 12),
+                                  Text(context.tr('$prefix.body'),
+                                      style: context.textTheme.bodyMedium
                                           ?.copyWith(
-                                              color: colors.textMain,
-                                              fontWeight: FontWeight.bold))),
-                              const SizedBox(height: 8),
-                              Text(context.tr('$prefix.body'),
-                                  style: context.textTheme.bodyMedium?.copyWith(
-                                      color: colors.textMuted, height: 1.55)),
-                            ])),
+                                              color: colors.textMuted,
+                                              height: 1.55)),
+                                  const SizedBox(height: 14),
+                                  Divider(
+                                      height: 1, color: colors.borderSubtle),
+                                  const SizedBox(height: 14),
+                                  Row(children: [
+                                    Icon(Icons.fact_check_outlined,
+                                        size: 19, color: colors.primary),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                        child: Text(
+                                            context.tr('agencyServices.review'),
+                                            style:
+                                                context.textTheme.titleSmall)),
+                                  ]),
+                                  const SizedBox(height: 4),
+                                  Text(context.tr('$prefix.check'),
+                                      style: context.textTheme.bodyMedium
+                                          ?.copyWith(height: 1.5)),
+                                ]))),
                     const SizedBox(height: 20),
                     Text(context.tr('agencyServices.examples'),
                         style: context.textTheme.titleMedium

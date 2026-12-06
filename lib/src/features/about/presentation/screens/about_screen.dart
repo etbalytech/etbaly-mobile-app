@@ -355,7 +355,7 @@ class _TeamSection extends StatelessWidget {
                     icon: Icon(Icons.refresh_rounded, size: 18.sp),
                     label: Text(isAr ? 'إعادة المحاولة' : 'Try again'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: colors.gold,
+                      foregroundColor: context.goldForeground,
                       side:
                           BorderSide(color: colors.gold.withValues(alpha: 0.5)),
                     ),
@@ -431,7 +431,7 @@ class _CeoProfileSection extends StatelessWidget {
                 if (nameHighlight.isNotEmpty)
                   TextSpan(
                     text: ' $nameHighlight',
-                    style: TextStyle(color: colors.gold),
+                    style: TextStyle(color: context.goldForeground),
                   ),
               ],
             ),
@@ -480,7 +480,7 @@ class _CeoProfileSection extends StatelessWidget {
             child: Text(
               profile.signature(isAr),
               style: context.textTheme.labelMedium?.copyWith(
-                color: colors.gold.withValues(alpha: 0.8),
+                color: context.goldForeground,
                 fontWeight: FontWeight.w800,
                 fontStyle: FontStyle.italic,
               ),
@@ -603,12 +603,12 @@ class _Badge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: colors.gold, size: 16.sp),
+          Icon(icon, color: context.goldForeground, size: 16.sp),
           SizedBox(width: 8.w),
           Text(
             label,
             style: context.textTheme.labelMedium?.copyWith(
-              color: colors.gold,
+              color: context.goldForeground,
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -637,7 +637,8 @@ class _SectionTitle extends StatelessWidget {
       TextSpan(
         text: '$title ',
         children: [
-          TextSpan(text: highlight, style: TextStyle(color: colors.gold)),
+          TextSpan(
+              text: highlight, style: TextStyle(color: context.goldForeground)),
         ],
       ),
       textAlign: centered ? TextAlign.center : TextAlign.start,
@@ -692,7 +693,7 @@ class _FloatingBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: colors.gold, size: 15.sp),
+          Icon(icon, color: context.goldForeground, size: 15.sp),
           SizedBox(width: 6.w),
           Text(
             label,
@@ -777,7 +778,7 @@ class _MiniMetric extends StatelessWidget {
         Text(
           value,
           style: context.textTheme.titleMedium?.copyWith(
-            color: colors.gold,
+            color: context.goldForeground,
             fontWeight: FontWeight.w900,
           ),
         ),

@@ -18,6 +18,10 @@ extension ContextExtension on BuildContext {
       theme.extension<EtbalyColorsExtension>() ??
       (isDarkMode ? EtbalyDarkPalette.colors : EtbalyLightPalette.colors);
 
+  /// Gold for readable text and icons on the current theme's surfaces.
+  Color get goldForeground =>
+      isDarkMode ? etbalyColors.goldLight : const Color(0xff78530c);
+
   /// Design tokens (spacing, border radii, elevation defaults).
   AppDesignTokens get designTokens =>
       theme.extension<AppDesignTokens>() ?? AppDesignTokens.fallback;

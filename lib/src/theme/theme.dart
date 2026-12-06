@@ -296,11 +296,15 @@ ThemeData _buildTheme(
 
     // Chip Theme
     chipTheme: ChipThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
-      side: BorderSide(color: colorScheme.outlineVariant),
-      backgroundColor: colorScheme.surfaceContainerLow,
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
-      labelStyle: textTheme.labelMedium,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      side: BorderSide(color: etbalyColors.borderColor),
+      backgroundColor: etbalyColors.bgCard,
+      secondarySelectedColor: const Color(0xfff5d78a),
+      checkmarkColor: const Color(0xff342709),
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
+      labelStyle: textTheme.labelLarge?.copyWith(color: etbalyColors.textMain),
+      secondaryLabelStyle: textTheme.labelLarge?.copyWith(
+          color: const Color(0xff342709), fontWeight: FontWeight.w700),
     ),
 
     // List Tile Theme
@@ -385,9 +389,13 @@ ThemeData _buildTheme(
     // Segmented Button Theme
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
-        selectedBackgroundColor: colorScheme.secondaryContainer,
-        selectedForegroundColor: colorScheme.onSecondaryContainer,
-        side: BorderSide(color: colorScheme.outline),
+        backgroundColor: etbalyColors.bgCard,
+        foregroundColor: etbalyColors.textMain,
+        selectedBackgroundColor: etbalyColors.bgSubtle,
+        selectedForegroundColor: colorScheme.brightness == Brightness.dark
+            ? etbalyColors.primaryLight
+            : etbalyColors.primaryDark,
+        side: BorderSide(color: etbalyColors.borderColor),
       ),
     ),
 

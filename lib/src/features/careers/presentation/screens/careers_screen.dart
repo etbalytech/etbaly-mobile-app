@@ -4,14 +4,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../extensions/context_extension.dart';
 import '../../../../services/url_launcher_service.dart';
+import '../../../../shared/app_assets.dart';
 import '../../../../shared/widgets/etbaly_privacy_link.dart';
+import '../../../../shared/widgets/studio_cover.dart';
 
 part '../../data/career_roles.dart';
 
 const _careersUrl = 'https://etba3ly-dm.com/careers';
 
-class CareersScreen extends StatelessWidget {
+class CareersScreen extends StatefulWidget {
   const CareersScreen({super.key});
+
+  @override
+  State<CareersScreen> createState() => _CareersScreenState();
+}
+
+class _CareersScreenState extends State<CareersScreen> {
+  _JobDiscipline? _discipline;
 
   void _showRole(BuildContext context, _Job role) {
     showModalBottomSheet<void>(
@@ -20,6 +29,9 @@ class CareersScreen extends StatelessWidget {
       useRootNavigator: true,
       useSafeArea: true,
       showDragHandle: true,
+      sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
+          ? AnimationStyle.noAnimation
+          : null,
       backgroundColor: context.etbalyColors.bgMain,
       builder: (sheet) => FractionallySizedBox(
         heightFactor: .86,
@@ -65,6 +77,8 @@ class CareersScreen extends StatelessWidget {
     final colors = context.etbalyColors;
     final style = Theme.of(context).textTheme;
     final isAr = context.locale.languageCode == 'ar';
+    final roles = _jobs
+        .where((role) => _discipline == null || role.discipline == _discipline);
     return ColoredBox(
       color: colors.bgMain,
       child: SafeArea(
@@ -75,37 +89,12 @@ class CareersScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 108),
               children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF201134), Color(0xFF432768)]),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(22),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.work_outline_rounded,
-                              color: Color(0xFFF0D790), size: 30),
-                          const SizedBox(height: 16),
-                          Semantics(
-                              header: true,
-                              child: Text(context.tr('careers.title'),
-                                  style: style.headlineMedium?.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w800))),
-                          const SizedBox(height: 8),
-                          Text(context.tr('careers.description'),
-                              style: style.bodyMedium?.copyWith(
-                                  color: const Color(0xFFE6DDF2),
-                                  height: 1.55)),
-                          const SizedBox(height: 18),
-                          const _ApplyButton(),
-                        ]),
-                  ),
+                StudioCover(
+                  image: AppAssets.studioShoot,
+                  photoAspectRatio: 3.1,
+                  title: context.tr('careers.title'),
+                  description: context.tr('careers.description'),
+                  actions: const [_ApplyButton()],
                 ),
                 const SizedBox(height: 26),
                 Semantics(
@@ -115,7 +104,21 @@ class CareersScreen extends StatelessWidget {
                             color: colors.textMain,
                             fontWeight: FontWeight.w800))),
                 const SizedBox(height: 12),
-                for (final role in _jobs)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final group in [null, ..._JobDiscipline.values])
+                      ChoiceChip(
+                        label: Text(context
+                            .tr('careers.disciplines.${group?.name ?? 'all'}')),
+                        selected: _discipline == group,
+                        onSelected: (_) => setState(() => _discipline = group),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                for (final role in roles)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: Material(
@@ -218,8 +221,7 @@ class _JobDetailCard extends StatelessWidget {
     final reqEn = job.requirementsEn;
     final skills = isArabic ? job.skillsAr : job.skillsEn;
 
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
+    return DecoratedBox(
       decoration: BoxDecoration(
         color: c.bgCard,
         borderRadius: BorderRadius.circular(18.r),
@@ -431,12 +433,12 @@ class _Chip extends StatelessWidget {
         borderRadius: BorderRadius.circular(6.r),
       ),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, color: color, size: 11.sp),
+        Icon(icon, color: context.etbalyColors.textMuted, size: 13.sp),
         SizedBox(width: 4.w),
         Flexible(
             child: Text(label,
                 style: TextStyle(
-                    color: color,
+                    color: context.etbalyColors.textMain,
                     fontSize: 10.sp,
                     fontWeight: FontWeight.w800))),
       ]),
@@ -460,7 +462,9 @@ class _SkillPill extends StatelessWidget {
       ),
       child: Text(label,
           style: TextStyle(
-              color: color, fontSize: 11.sp, fontWeight: FontWeight.w800)),
+              color: context.etbalyColors.textMain,
+              fontSize: 11.sp,
+              fontWeight: FontWeight.w800)),
     );
   }
 }

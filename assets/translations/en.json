@@ -44,6 +44,8 @@
     }
   },
   "guides": {
+    "lightBackground": "Light background",
+    "darkBackground": "Dark background",
     "title": "Creator guides",
     "intro": "Choose a project to practise with. Open an exercise for instructions and a worked example.",
     "example": "Worked example",
@@ -134,6 +136,12 @@
     "t_e3e6c99360": "Loading"
   },
   "careers": {
+    "disciplines": {
+      "all": "All",
+      "creative": "Creative & marketing",
+      "tech": "Tech",
+      "business": "Business"
+    },
     "title": "Careers at Etba3ly",
     "description": "Explore the roles below. Applications open on our careers website in your browser.",
     "apply": "Apply for a job",
@@ -177,6 +185,9 @@
     "copyError": "Couldn’t copy the address. Press and hold the address to select it."
   },
   "contact": {
+    "chooseApp": "Open chat with",
+    "messenger": "WhatsApp",
+    "business": "WhatsApp Business",
     "number": "Company WhatsApp number",
     "title": "Contact Etba3ly",
     "purpose": "For questions about the app or careers, open a WhatsApp conversation with the Etba3ly team.",
@@ -222,27 +233,32 @@
     }
   },
   "agencyServices": {
+    "review": "Before handoff",
     "title": "Our services",
     "examples": "Examples of the work",
     "design": {
+      "check": "Scale the logo down to the size of a phone icon and check that its details remain clear.",
       "title": "Design & identity",
       "body": "We develop a brand’s visual identity, from its colour palette and typography to layouts for different screens.",
       "examples": "Type and colour guides, post templates and campaign artwork.",
       "sample": "For a café launch, a visual identity guide defines colours and logo placement so the menu and digital posts feel consistent."
     },
     "writing": {
+      "check": "Read the headline on its own. Does it convey the same message as the copy?",
       "title": "Content writing",
       "body": "We turn a brand’s message into clear copy that fits the audience and the brand’s voice.",
       "examples": "Editorial ideas for a series of posts, video scripts and website headlines.",
       "sample": "To introduce a product, a writer can start with a common customer question and explain the answer in a short post."
     },
     "video": {
+      "check": "Play the video on mute and check that the captions are readable in every shot.",
       "title": "Video & editing",
       "body": "We plan shots, edit the sequence and refine the sound and pacing to make the message clear.",
       "examples": "Storyboards, product demonstrations and captioned short videos.",
       "sample": "A product video can open with the problem, cut to a demonstration, and use sound and captions to make the sequence clear."
     },
     "web": {
+      "check": "Try the navigation and links on a phone before publishing the page.",
       "title": "Web design",
       "body": "We design and build sites for phones and desktops, from the structure of the content to testing the finished interface.",
       "examples": "Company profiles, project galleries and responsive page layouts.",

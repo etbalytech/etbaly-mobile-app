@@ -243,6 +243,16 @@ void main() {
       await tester.tap(find.byIcon(Icons.menu_book_rounded));
       await tester.pumpAndSettle();
       expect(find.byType(GuidesScreen), findsOneWidget);
+      expect(find.byTooltip(isArabic ? 'تواصل مع اطبعلي' : 'Contact Etba3ly'),
+          findsOneWidget);
+      await tester.tap(find.text(isArabic ? 'خلفية فاتحة' : 'Dark background'));
+      await tester.pumpAndSettle();
+      final selector = find.byType(SegmentedButton<bool>);
+      expect(
+          tester.widget<SegmentedButton<bool>>(selector).selected, {!isArabic});
+      await tester
+          .tap(find.text(isArabic ? 'خلفية داكنة' : 'Light background'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.zoom_out_map_rounded));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
@@ -274,6 +284,10 @@ void main() {
           ChoiceChip, isArabic ? 'تصميم المواقع' : 'Web design');
       await tester.tap(webService);
       await tester.pumpAndSettle();
+      expect(find.text(isArabic ? 'قبل التسليم' : 'Before handoff'),
+          findsOneWidget);
+      expect(find.byTooltip(isArabic ? 'مقر اطبعلي' : 'Etba3ly office'),
+          findsOneWidget);
       expect(
           find.textContaining(
               isArabic ? 'في موقع تعريفي لشركة' : 'A company profile site'),

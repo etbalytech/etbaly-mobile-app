@@ -151,6 +151,11 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
     final etbalyColors = context.etbalyColors;
 
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final ink = isActive
+        ? (context.isDarkMode
+            ? etbalyColors.primaryLight
+            : etbalyColors.primaryDark)
+        : etbalyColors.textMuted;
     return Expanded(
       child: Semantics(
         button: true,
@@ -181,11 +186,7 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
                     duration: reducedMotion
                         ? Duration.zero
                         : const Duration(milliseconds: 220),
-                    child: Icon(icon,
-                        size: 20.sp,
-                        color: isActive
-                            ? etbalyColors.primary
-                            : etbalyColors.textLight),
+                    child: Icon(icon, size: 20.sp, color: ink),
                   ),
                   SizedBox(height: 4.h),
                   // Longer labels ("مجالات خبرتنا") shrink a little instead of
@@ -197,9 +198,7 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
                       maxLines: 1,
                       textAlign: TextAlign.center,
                       style: context.textTheme.labelSmall?.copyWith(
-                        color: isActive
-                            ? etbalyColors.primary
-                            : etbalyColors.textLight,
+                        color: ink,
                         fontSize: 10.sp,
                         fontWeight:
                             isActive ? FontWeight.w600 : FontWeight.w500,
@@ -267,11 +266,8 @@ class _EtbalyBrandAppBar extends StatelessWidget
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if ([AppRoutes.home, AppRoutes.about]
-                      .contains(GoRouterState.of(context).uri.path)) ...[
-                    const OfficeLocationButton(),
-                    const WhatsAppContact(),
-                  ],
+                  const OfficeLocationButton(),
+                  const WhatsAppContact(),
                   const _ThemeToggleButton(),
                   const SizedBox(width: 4),
                   _AppBarLanguageButton(

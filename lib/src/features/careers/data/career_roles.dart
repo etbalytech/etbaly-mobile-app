@@ -1,8 +1,11 @@
 part of '../presentation/screens/careers_screen.dart';
 
+enum _JobDiscipline { creative, tech, business }
+
 class _Job {
   const _Job({
     required this.title,
+    required this.discipline,
     this.type = 'دوام كامل',
     required this.experience,
     required this.icon,
@@ -18,6 +21,7 @@ class _Job {
   });
 
   final String title;
+  final _JobDiscipline discipline;
   final String type;
   final String experience;
   final IconData icon;
@@ -46,6 +50,7 @@ String _valueLabel(String ar, bool isAr) => isAr ? ar : (_valuesEn[ar] ?? ar);
 const _jobs = <_Job>[
   _Job(
     title: 'CEO',
+    discipline: _JobDiscipline.business,
     experience: 'أكثر من خمس سنين',
     icon: Icons.manage_accounts_rounded,
     color: Color(0xFF6F3FF5),
@@ -69,6 +74,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Account Manager',
+    discipline: _JobDiscipline.business,
     experience: 'سنة',
     icon: Icons.handshake_rounded,
     color: Color(0xFF22C55E),
@@ -96,6 +102,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Assistant Account Manager',
+    discipline: _JobDiscipline.business,
     experience: 'سنة',
     icon: Icons.group_rounded,
     color: Color(0xFF14B8A6),
@@ -123,6 +130,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Web Developer',
+    discipline: _JobDiscipline.tech,
     experience: 'سنة',
     icon: Icons.code_rounded,
     color: Color(0xFF0EA5E9),
@@ -153,6 +161,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Sales',
+    discipline: _JobDiscipline.business,
     experience: 'أقل من سنة',
     icon: Icons.trending_up_rounded,
     color: Color(0xFF22C55E),
@@ -185,6 +194,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Moderator',
+    discipline: _JobDiscipline.business,
     experience: 'أقل من سنة',
     icon: Icons.forum_rounded,
     color: Color(0xFF8B5CF6),
@@ -209,6 +219,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Mobile App Developer',
+    discipline: _JobDiscipline.tech,
     experience: 'سنة',
     icon: Icons.phone_android_rounded,
     color: Color(0xFFF59E0B),
@@ -239,6 +250,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'UGC Creator & Editor',
+    discipline: _JobDiscipline.creative,
     type: '',
     experience: '',
     icon: Icons.movie_creation_outlined,
@@ -270,6 +282,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Graphic Designer & Video Editor',
+    discipline: _JobDiscipline.creative,
     experience: 'سنة',
     icon: Icons.movie_creation_rounded,
     color: Color(0xFFD946EF),
@@ -297,6 +310,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Sales & Moderator',
+    discipline: _JobDiscipline.business,
     experience: 'أقل من سنة',
     icon: Icons.chat_rounded,
     color: Color(0xFF14B8A6),
@@ -321,6 +335,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Videographer & Content Creator',
+    discipline: _JobDiscipline.creative,
     experience: 'سنة',
     icon: Icons.videocam_rounded,
     color: Color(0xFFF97316),
@@ -353,6 +368,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Social Media Specialist',
+    discipline: _JobDiscipline.creative,
     experience: 'سنة',
     icon: Icons.tag_rounded,
     color: Color(0xFF06B6D4),
@@ -376,6 +392,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Media Buyer',
+    discipline: _JobDiscipline.creative,
     experience: 'سنة',
     icon: Icons.gps_fixed_rounded,
     color: Color(0xFFF97316),
@@ -413,6 +430,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'PR - Public Relations',
+    discipline: _JobDiscipline.business,
     experience: 'سنة',
     icon: Icons.campaign_rounded,
     color: Color(0xFFA855F7),
@@ -445,6 +463,7 @@ const _jobs = <_Job>[
   ),
   _Job(
     title: 'Hospitality & Services Officer',
+    discipline: _JobDiscipline.business,
     experience: 'أقل من سنة',
     icon: Icons.room_service_rounded,
     color: Color(0xFFD4AF37),

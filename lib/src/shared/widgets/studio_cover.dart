@@ -10,11 +10,13 @@ class StudioCover extends StatelessWidget {
       required this.title,
       required this.description,
       this.actions = const [],
+      this.photoAspectRatio = 2.32,
       this.titleEffect,
       this.imageOverlay});
 
   final String image, title, description;
   final List<Widget> actions;
+  final double photoAspectRatio;
   final Widget? imageOverlay;
   final Widget Function(Widget)? titleEffect;
 
@@ -34,7 +36,15 @@ class StudioCover extends StatelessWidget {
     }
 
     final photo = Stack(fit: StackFit.expand, children: [
-      Image.asset(image, fit: BoxFit.cover, excludeFromSemantics: true),
+      Image.asset(image, fit: BoxFit.cover, excludeFromSemantics: true,
+          frameBuilder: (context, child, frame, synchronous) {
+        if (synchronous || reducedMotion) return child;
+        return AnimatedOpacity(
+            opacity: frame == null ? 0 : 1,
+            duration: const Duration(milliseconds: 250),
+            curve: Curves.easeOut,
+            child: child);
+      }),
       if (imageOverlay != null) Positioned.fill(child: imageOverlay!),
     ]);
     final titleText = Text(title,
@@ -87,7 +97,7 @@ class StudioCover extends StatelessWidget {
           return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AspectRatio(aspectRatio: 2.32, child: photo),
+                AspectRatio(aspectRatio: photoAspectRatio, child: photo),
                 copy,
               ]);
         }),

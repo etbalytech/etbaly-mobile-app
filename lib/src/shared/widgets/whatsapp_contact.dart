@@ -1,7 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart' as launcher;
 
 import '../../extensions/context_extension.dart';
 import '../../services/copy_service.dart';
@@ -98,8 +101,10 @@ class _ContactSheet extends StatefulWidget {
 
 class _ContactSheetState extends State<_ContactSheet> {
   static const _number = '01010285020';
-  static final _chat = 'https://wa.me/20${_number.substring(1)}';
+  static final _internationalNumber = '20${_number.substring(1)}';
+  static const _android = MethodChannel('com.etba3lydm.app/whatsapp');
   String? _feedback;
+  bool _opening = false;
 
   Future<void> _copy() async {
     final result = await CopyService.instance.copy(_number);
@@ -109,13 +114,76 @@ class _ContactSheetState extends State<_ContactSheet> {
     }
   }
 
+  // A null result means that the user dismissed the picker.
+  Future<bool?> _openInstalled() async {
+    if (kIsWeb) return false;
+    final platform = Theme.of(context).platform;
+    if (platform == TargetPlatform.android) {
+      return await _android.invokeMethod<bool>('openChat', {
+            'phone': _internationalNumber,
+            'title': context.tr('contact.chooseApp'),
+          }) ??
+          false;
+    }
+    if (platform != TargetPlatform.iOS) return false;
+
+    final clients = <String, Uri>{};
+    for (final scheme in ['whatsapp-consumer', 'whatsapp-smb']) {
+      final uri = Uri(
+          scheme: scheme,
+          host: 'send',
+          queryParameters: {'phone': _internationalNumber});
+      if (await launcher.canLaunchUrl(uri)) clients[scheme] = uri;
+    }
+    if (!mounted) return null;
+    if (clients.isEmpty) return false;
+    Uri? chosen = clients.values.first;
+    if (clients.length > 1) {
+      chosen = await showDialog<Uri>(
+        context: context,
+        builder: (dialog) => SimpleDialog(
+          title: Text(dialog.tr('contact.chooseApp')),
+          children: [
+            for (final client in clients.entries)
+              SimpleDialogOption(
+                child: Text(dialog.tr(client.key == 'whatsapp-smb'
+                    ? 'contact.business'
+                    : 'contact.messenger')),
+                onPressed: () => Navigator.pop(dialog, client.value),
+              ),
+          ],
+        ),
+      );
+      if (chosen == null) return null;
+    }
+    return launcher.launchUrl(chosen,
+        mode: launcher.LaunchMode.externalApplication);
+  }
+
   Future<void> _open() async {
-    final result = await UrlLauncherService.instance.launch(_chat);
-    if (!mounted) return;
-    if (result.isLeft()) {
-      setState(() => _feedback = 'contact.error');
-    } else if (_feedback == 'contact.error') {
-      setState(() => _feedback = null);
+    if (_opening) return;
+    setState(() => _opening = true);
+    try {
+      bool? opened;
+      try {
+        opened = await _openInstalled();
+      } on PlatformException {
+        opened = false;
+      } on MissingPluginException {
+        opened = false;
+      }
+      if (!mounted || opened == null) return;
+      bool success = opened;
+      if (!opened) {
+        final result = await UrlLauncherService.instance
+            .launch('https://wa.me/$_internationalNumber');
+        success = result.isRight();
+      }
+      if (mounted) {
+        setState(() => _feedback = success ? null : 'contact.error');
+      }
+    } finally {
+      if (mounted) setState(() => _opening = false);
     }
   }
 
@@ -231,7 +299,7 @@ class _ContactSheetState extends State<_ContactSheet> {
                         ?.copyWith(fontWeight: FontWeight.w700)),
                 icon: const Icon(Icons.open_in_new_rounded),
                 label: Text(context.tr('contact.open')),
-                onPressed: _open),
+                onPressed: _opening ? null : _open),
           ]),
     ));
   }
