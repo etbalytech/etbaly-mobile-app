@@ -107,6 +107,13 @@ void main() {
       }
 
       final isArabic = locale.languageCode == 'ar';
+      final forward = isArabic ? 1.0 : -1.0;
+      await tester.dragFrom(const Offset(410, 320), Offset(220 * forward, 0));
+      await tester.pumpAndSettle();
+      expect(etbalyRouter.routerDelegate.currentConfiguration.uri.path, AppRoutes.guides);
+      await tester.dragFrom(const Offset(410, 320), Offset(-220 * forward, 0));
+      await tester.pumpAndSettle();
+      expect(etbalyRouter.routerDelegate.currentConfiguration.uri.path, AppRoutes.home);
       final brandName = find.text(isArabic ? 'اطْبَعَلِيٌّ' : 'Etba3ly');
       final headerLogo = find.image(const AssetImage(AppAssets.logo));
       for (final homeLink in [brandName, headerLogo]) {

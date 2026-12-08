@@ -63,15 +63,46 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
     (AppRoutes.careers, 'navigation.careers', Icons.work_outline_rounded),
   ];
 
+  double _drag = 0;
+  bool _dragging = false;
+
+  Widget _swipeSurface(Widget child, {bool follow = false}) {
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (_) { _drag = 0; },
+      onHorizontalDragUpdate: (details) {
+        _drag += details.primaryDelta ?? 0;
+        if (follow && !MediaQuery.disableAnimationsOf(context)) setState(() => _dragging = true);
+      },
+      onHorizontalDragCancel: _resetSwipe,
+      onHorizontalDragEnd: _onNavigationSwipe,
+      child: follow ? AnimatedSlide(
+        offset: Offset(_dragging ? (_drag / MediaQuery.sizeOf(context).width).clamp(-.25,.25).toDouble() : 0, 0),
+        duration: _dragging || MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 150),
+        curve: Curves.easeOut,
+        child: child,
+      ) : child,
+    );
+  }
+
+  void _resetSwipe() {
+    if (_dragging) setState(() => _dragging = false);
+    _drag = 0;
+  }
+
   void _onNavigationSwipe(DragEndDetails details) {
     final velocity = details.primaryVelocity ?? 0;
-    if (velocity.abs() < 200) return;
+    final distance = _drag;
+    _resetSwipe();
+    final fling = velocity.abs() >= 420 && distance.abs() >= 16;
+    if (!fling && distance.abs() < (MediaQuery.sizeOf(context).width * .16).clamp(48, 100)) return;
+    final direction = fling ? velocity : distance;
     final location = GoRouterState.of(context).uri.path;
     // Only switch between the main pages; never abandon a nested form or gallery.
     final index = _mainRoutes.indexWhere((item) => item.$1 == location);
     if (index < 0) return;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final forward = isRtl ? velocity > 0 : velocity < 0;
+    final forward = isRtl ? direction > 0 : direction < 0;
     final next = index + (forward ? 1 : -1);
     if (next >= 0 && next < _mainRoutes.length) {
       context.go(_mainRoutes[next].$1);
@@ -83,7 +114,7 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
     return Scaffold(
       extendBody: true,
       appBar: _EtbalyBrandAppBar(onHome: _openHome),
-      body: widget.child,
+      body: _swipeSurface(widget.child, follow: true),
       bottomNavigationBar: _buildBottomNavBar(context),
     );
   }
@@ -114,10 +145,8 @@ class _EtbalyNavBarState extends State<EtbalyNavBar> {
               ),
             ],
           ),
-          child: GestureDetector(
-            onHorizontalDragEnd: _onNavigationSwipe,
-            behavior: HitTestBehavior.translucent,
-            child: SafeArea(
+          child: _swipeSurface(
+            SafeArea(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),
                 child: Row(

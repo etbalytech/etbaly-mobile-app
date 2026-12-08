@@ -93,8 +93,37 @@ class _CareersScreenState extends State<CareersScreen> {
                   image: AppAssets.studioShoot,
                   photoAspectRatio: 3.1,
                   title: context.tr('careers.title'),
-                  description: context.tr('careers.description'),
+                  description: context.tr('careers.studioIntro'),
                   actions: const [_ApplyButton()],
+                ),
+                const SizedBox(height: 10),
+                Material(
+                  color: colors.bgCard,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: colors.borderSubtle),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: ExpansionTile(
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    expansionAnimationStyle: MediaQuery.disableAnimationsOf(context)
+                        ? AnimationStyle.noAnimation : null,
+                    leading: const Icon(Icons.design_services_outlined),
+                    title: Text(context.tr('careers.studioServices')),
+                    children: [
+                      for (final service in const [
+                        ('studioDesign', Icons.draw_outlined),
+                        ('studioReels', Icons.movie_outlined),
+                        ('studioStrategy', Icons.campaign_outlined),
+                      ])
+                        ListTile(
+                          leading: Icon(service.$2, color: colors.textMuted),
+                          title: Text(context.tr('careers.${service.$1}')),
+                          subtitle: Text(context.tr('careers.${service.$1}Detail')),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 26),
                 Semantics(
@@ -103,6 +132,8 @@ class _CareersScreenState extends State<CareersScreen> {
                         style: style.titleLarge?.copyWith(
                             color: colors.textMain,
                             fontWeight: FontWeight.w800))),
+                const SizedBox(height: 4),
+                Text(context.tr('careers.workplace'), style: style.bodySmall?.copyWith(color: colors.textMuted)),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,

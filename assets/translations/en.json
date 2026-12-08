@@ -136,6 +136,14 @@
     "t_e3e6c99360": "Loading"
   },
   "careers": {
+    "studioIntro": "Etba3ly is a digital marketing agency in Alexandria. Our designers, filmmakers and marketers turn a brand’s ideas into content that sounds like the brand and speaks to its audience.",
+    "studioServices": "Our services",
+    "studioDesign": "Design and visual identity",
+    "studioDesignDetail": "We design visual identities and graphics that give a brand a consistent look across posts and campaigns.",
+    "studioReels": "Reels and short films",
+    "studioReelsDetail": "We develop the concept, write the script, then shoot and edit short videos that tell a product’s story.",
+    "studioStrategy": "Brand marketing",
+    "studioStrategyDetail": "We research audiences, plan content and campaigns, and use the results to shape the next message.",
     "disciplines": {
       "all": "All",
       "creative": "Creative & marketing",
@@ -175,7 +183,7 @@
   },
   "office": {
     "title": "Etba3ly office",
-    "address": "Abu Yusuf Main Road, Al Agamy, Alexandria, Egypt",
+    "address": "Abu Youssef Main Road, Al Agamy, Alexandria, Egypt",
     "landmark": "Near Al Orman School, beside Omar Ibn Al Khattab Mosque.",
     "copy": "Copy address",
     "copied": "Address copied",

@@ -155,7 +155,7 @@ void main() {
       expect(browser.calls, isEmpty);
       final address = ar
           ? 'أبو يوسف الرئيسي، العجمي، الإسكندرية، مصر'
-          : 'Abu Yusuf Main Road, Al Agamy, Alexandria, Egypt';
+          : 'Abu Youssef Main Road, Al Agamy, Alexandria, Egypt';
       expect(find.text(address), findsOneWidget);
       final maps = find.text(ar ? 'فتح في خرائط Apple' : 'Open in Google Maps');
       await tester.tap(maps);
@@ -225,7 +225,16 @@ void main() {
         expect(contrast, greaterThanOrEqualTo(4.5));
       }
 
-      await tester.ensureVisible(tech);
+      final services = find.text(ar ? 'خدماتنا' : 'Our services');
+      await tester.ensureVisible(services);
+      await tester.tap(services);
+      await tester.pumpAndSettle();
+      expect(find.text(ar ? 'تصوير وإنتاج الريلز' : 'Reels and short films'), findsOneWidget);
+      await tester.tap(services);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(tech.hitTestable(), 180);
+      await Scrollable.ensureVisible(tester.element(tech), alignment: .45);
+      await tester.pumpAndSettle();
       final palette = ChipTheme.of(tester.element(tech));
       expectLegible(palette.backgroundColor!);
       await tester.tap(tech);
